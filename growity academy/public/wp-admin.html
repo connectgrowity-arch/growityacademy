@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WP-Admin CMS &amp; CRM | Growity Academy</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="login-wrap" id="login-view" style="display:none">
+  <form class="login-card" id="login-form">
+    <img src="/assets/logo-dark.png" alt="Growity Academy">
+    <h2>Growity WP-Admin</h2>
+    <p style="color:#646970;margin:0 0 18px">Sign in to manage SEO pages, blog posts, courses, and CRM leads.</p>
+    <div class="fg">
+      <label for="login-user">Username</label>
+      <input id="login-user" value="admin" required autocomplete="username">
+    </div>
+    <div class="fg">
+      <label for="login-pass">Password</label>
+      <input id="login-pass" type="password" value="growity2026" required autocomplete="current-password">
+    </div>
+    <button class="btn teal" type="submit" style="width:100%;min-height:42px">Log In</button>
+    <p id="login-err" style="color:#b32d2e;margin:10px 0 0;font-size:13px"></p>
+    <p style="margin:14px 0 0;font-size:12px;color:#646970">Default credentials: <code>admin</code> / <code>growity2026</code> (change anytime in Settings).</p>
+    <p style="margin:8px 0 0;font-size:12px"><a href="/">← Back to Growity Academy website</a></p>
+  </form>
+</div>
+
+<div class="wp-shell" id="admin-shell" style="display:none">
+  <aside class="wp-sidebar" id="wp-sidebar">
+    <div class="wp-brand">
+      <strong>Growity WP-CMS</strong>
+      <button class="btn sec mobile-nav-btn" id="sidebar-close" type="button" style="padding:2px 8px;min-height:28px">✕</button>
+    </div>
+    <ul class="wp-menu" id="wp-menu">
+      <li><button type="button" data-tab="dashboard" class="act"><span>Dashboard</span></button></li>
+      <li><button type="button" data-tab="posts"><span>Posts (Blog)</span><span class="badge" id="nav-posts-count">0</span></button></li>
+      <li><button type="button" data-tab="pages"><span>Pages &amp; Copy</span></button></li>
+      <li><button type="button" data-tab="courses"><span>Courses &amp; Modules</span></button></li>
+      <li><button type="button" data-tab="extras"><span>FAQs &amp; Stories</span></button></li>
+      <li><button type="button" data-tab="leads"><span>CRM Pipeline</span><span class="badge" id="nav-leads-count">0</span></button></li>
+      <li><button type="button" data-tab="crm"><span>CRM Integrations</span></button></li>
+      <li><button type="button" data-tab="seo"><span>SEO &amp; Analytics</span></button></li>
+      <li><button type="button" data-tab="tools"><span>Export / WordPress</span></button></li>
+    </ul>
+    <div style="margin-top:auto;padding:16px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px">
+      <a href="/" target="_blank" style="color:#1FCDB8;text-decoration:none;display:block;margin-bottom:8px">↗ View Live Site</a>
+      <button class="btn sec" id="logout-btn" type="button" style="width:100%">Log Out</button>
+    </div>
+  </aside>
+
+  <div>
+    <header class="wp-topbar">
+      <div class="wp-topbar-left">
+        <button class="btn sec mobile-nav-btn" id="sidebar-open" type="button">☰ Menu</button>
+        <strong id="topbar-title">Dashboard</strong>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn sec" href="/sitemap.xml" target="_blank">Sitemap.xml</a>
+        <a class="btn teal" href="/" target="_blank">Visit Site</a>
+      </div>
+    </header>
+
+    <main class="wp-content" id="wp-main"></main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--SEO_META-->
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<!--CMS_BOOTSTRAP-->
+</head>
+<body>
+<div class="announce" id="announce-bar" style="display:none">
+  <div class="announce-marquee">
+    <div class="announce-track" id="announce-track"></div>
+  </div>
+</div>
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="/" data-route="/">
+      <img src="/assets/logo-dark.png" alt="Growity Academy">
+      <b>Academy</b>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/" data-route="/">Home</a></li>
+      <li><a href="/courses" data-route="/courses">Courses</a></li>
+      <li><a href="/why-academy" data-route="/why-academy">Why us</a></li>
+      <li><a href="/blog" data-route="/blog">Blog</a></li>
+      <li><a href="/contact" data-route="/contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+      <a class="btn sm nav-desktop-cta" href="/contact" data-route="/contact">Enquire now</a>
+      <button class="icon-btn menu-toggle" id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="drawer-panel" role="dialog" aria-label="Mobile menu">
+    <div class="drawer-head">
+      <strong>Growity Academy</strong>
+      <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="drawer-links" id="drawer-links">
+      <li><a href="/" data-route="/">Home</a></li>
+      <li><a href="/courses" data-route="/courses">Courses &amp; Curriculum</a></li>
+      <li><a href="/why-academy" data-route="/why-academy">Why Growity Academy</a></li>
+      <li><a href="/blog" data-route="/blog">Blog &amp; Guides</a></li>
+      <li><a href="/contact" data-route="/contact">Contact &amp; Enquiry</a></li>
+    </ul>
+    <button class="btn" id="drawer-enquire-btn" type="button">Quick Enquire</button>
+  </div>
+</div>
+
+<main id="app-main">
+  <!--SSR_SNAPSHOT-->
+
+  <!-- HOME VIEW -->
+  <div class="view" id="v-home">
+    <header class="hero intro">
+      <img class="motif" src="/assets/motif.png" alt="" aria-hidden="true">
+      <div class="wrap">
+        <div>
+          <span class="tag" id="home-hero-tag"></span>
+          <h1><span id="home-hero-prefix">Learn</span> <span id="rot">AI digital marketing</span>. <span class="hl" id="home-hero-hl"></span></h1>
+          <p class="lead" id="home-hero-lead"></p>
+          <div class="hero-cta-row">
+            <a class="btn" href="/contact" data-route="/contact" id="home-primary-btn">Join the next batch</a>
+            <a class="btn out" href="/courses" data-route="/courses" id="home-secondary-btn">See courses</a>
+          </div>
+          <div class="pills" id="home-pills"></div>
+        </div>
+        <div class="board">
+          <h3 id="home-board-title">What you will learn</h3>
+          <ul id="home-board-list"></ul>
+        </div>
+      </div>
+    </header>
+
+    <section class="band">
+      <div class="wrap">
+        <span class="tag" id="home-aud-tag"></span>
+        <h2 id="home-aud-head"></h2>
+        <div class="grid" id="home-aud-grid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <span class="tag" id="home-steps-tag"></span>
+        <h2 id="home-steps-head"></h2>
+        <div class="grid steps" id="home-steps-grid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="home-testimonials-sec">
+      <div class="wrap">
+        <span class="tag">Student Stories</span>
+        <h2>Real learners, real outcomes</h2>
+        <div class="grid" id="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <section id="home-blog-preview">
+      <div class="wrap">
+        <span class="tag">Latest from the Blog</span>
+        <h2>Digital marketing &amp; AI guides</h2>
+        <div class="grid" id="home-posts-grid"></div>
+        <p style="margin-top:26px"><a class="btn out" href="/blog" data-route="/blog">Read all articles</a></p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <span class="tag">FAQs</span>
+        <h2>Common questions</h2>
+        <div class="acc" id="faq-acc" style="margin-top:26px"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- COURSES VIEW -->
+  <div class="view" id="v-courses">
+    <header class="page">
+      <img class="motif" src="/assets/motif.png" alt="" aria-hidden="true">
+      <div class="wrap">
+        <span class="tag" id="courses-tag"></span>
+        <h1 id="courses-heading"></h1>
+        <p class="lead" id="courses-lead"></p>
+      </div>
+    </header>
+
+    <section style="padding-top:20px">
+      <div class="wrap">
+        <div class="grid" id="courses-grid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="mods">
+      <div class="wrap">
+        <span class="tag" id="flagship-tag"></span>
+        <h2 id="flagship-heading"></h2>
+        <p class="lead" id="flagship-lead"></p>
+        <div class="stats" id="stats"></div>
+        <div class="chips" id="chips" role="group" aria-label="Filter modules by stage"></div>
+        <div class="acc" id="acc"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- WHY ACADEMY VIEW -->
+  <div class="view" id="v-why-academy">
+    <header class="page">
+      <img class="motif" src="/assets/motif.png" alt="" aria-hidden="true">
+      <div class="wrap">
+        <span class="tag" id="why-tag"></span>
+        <h1 id="why-heading"></h1>
+        <p class="lead" id="why-lead"></p>
+      </div>
+    </header>
+    <section style="padding-top:20px">
+      <div class="wrap">
+        <div class="grid" id="why-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BLOG ARCHIVE & SINGLE ARTICLE VIEW -->
+  <div class="view" id="v-blog">
+    <div id="blog-archive-wrap">
+      <header class="page">
+        <img class="motif" src="/assets/motif.png" alt="" aria-hidden="true">
+        <div class="wrap">
+          <span class="tag" id="blog-tag"></span>
+          <h1 id="blog-heading"></h1>
+          <p class="lead" id="blog-lead"></p>
+        </div>
+      </header>
+      <section style="padding-top:20px">
+        <div class="wrap">
+          <div class="blog-controls">
+            <div class="chips" id="blog-cats" role="group" aria-label="Filter blog posts by category" style="margin:0"></div>
+            <input class="search-input" id="blog-search" type="search" placeholder="Search articles..." aria-label="Search blog articles">
+          </div>
+          <div class="grid" id="blog-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="blog-single-wrap" style="display:none">
+      <section style="padding-top:42px">
+        <div class="wrap article-wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/" data-route="/">Home</a> /
+            <a href="/blog" data-route="/blog">Blog</a> /
+            <span id="post-crumb">Article</span>
+          </nav>
+          <article class="article-body">
+            <div class="post-meta" id="post-meta"></div>
+            <h1 id="post-title" style="margin-top:14px;font-size:clamp(28px,4vw,42px)"></h1>
+            <div id="post-content" style="margin-top:24px"></div>
+            <hr style="border:0;border-top:1px solid var(--line);margin:30px 0">
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+              <div>
+                <strong>Want hands-on training on this topic?</strong>
+                <p style="margin:4px 0 0;font-size:15px">Join our next Kalpetta or Live Online cohort.</p>
+              </div>
+              <button class="btn" id="post-enquire-btn" type="button">Enquire now</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CONTACT / CRM LEAD VIEW -->
+  <div class="view" id="v-contact">
+    <header class="page">
+      <img class="motif" src="/assets/motif.png" alt="" aria-hidden="true">
+      <div class="wrap">
+        <span class="tag" id="contact-tag"></span>
+        <h1 id="contact-heading"></h1>
+        <p class="lead" id="contact-lead"></p>
+      </div>
+    </header>
+    <section style="padding-top:20px">
+      <div class="wrap two">
+        <form class="card" id="lead-form">
+          <h3>Enquire about a course</h3>
+          <div class="f">
+            <label for="nm">Your name *</label>
+            <input id="nm" name="name" autocomplete="name" required placeholder="e.g. Ananya Krishnan">
+          </div>
+          <div class="f">
+            <label for="ph">Phone / WhatsApp number *</label>
+            <input id="ph" name="phone" type="tel" autocomplete="tel" required placeholder="+91 98470 XXXXX">
+          </div>
+          <div class="f">
+            <label for="em">Email address</label>
+            <input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="f">
+            <label for="cs">Course</label>
+            <select id="cs" name="course"></select>
+          </div>
+          <div class="f">
+            <label for="md">Preferred mode</label>
+            <select id="md" name="mode">
+              <option value="Offline — Kalpetta">Offline — Kalpetta, Wayanad</option>
+              <option value="Live Online">Live Online Cohort</option>
+              <option value="Business / Corporate">Business Owner / Custom</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="ms">Message</label>
+            <textarea id="ms" name="message" rows="3" placeholder="Ask about batch dates, timings, fees, or syllabus"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn" id="send-crm" type="submit">Submit Enquiry</button>
+            <button class="btn out" id="send-wa" type="button">Submit &amp; WhatsApp</button>
+          </div>
+          <div id="lead-status" aria-live="polite"></div>
+        </form>
+
+        <div>
+          <h2>Visit or call</h2>
+          <ul class="list" id="contact-info-list"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="cta" id="bottom-cta">
+  <img class="motif" src="/assets/motif.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <h2>Your marketing career starts here</h2>
+    <p style="max-width:520px;margin:0 auto 26px">Join Growity Academy and learn skills that grow brands and careers.</p>
+    <a class="btn" href="/contact" data-route="/contact">Enquire now</a>
+  </div>
+</section>
+
+<a class="wa" id="wa-float" href="https://wa.me/917907001715" target="_blank" rel="noopener">WhatsApp us</a>
+
+<div class="mobile-bar" id="mobile-bar">
+  <a class="btn out" id="mobile-wa" href="https://wa.me/917907001715" target="_blank" rel="noopener">WhatsApp</a>
+  <button class="btn" id="mobile-enquire" type="button">Enquire Now</button>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="/assets/logo-light.png" alt="Growity Academy">
+      <p id="footer-tagline">Growity Academy. We build marketers.</p>
+    </div>
+    <div>
+      <p id="footer-phone">+91 79070 01715</p>
+      <p id="footer-loc">Kalpetta, Wayanad, Kerala</p>
+    </div>
+    <div>
+      <div class="social-row" id="footer-socials" aria-label="Social media and contact links"></div>
+      <p style="margin-top:12px">&copy; <span id="yr">2026</span> Growity. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick Enquire Modal (for mobile & course cards) -->
+<div class="modal" id="enquire-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">✕</button>
+    <h3 id="modal-title">Quick Course Enquiry</h3>
+    <p style="margin:0 0 16px;font-size:15px">Get batch dates, syllabus &amp; fee details directly.</p>
+    <form id="modal-lead-form">
+      <div class="f">
+        <label for="m-nm">Your name *</label>
+        <input id="m-nm" required placeholder="Your full name">
+      </div>
+      <div class="f">
+        <label for="m-ph">Phone / WhatsApp *</label>
+        <input id="m-ph" type="tel" required placeholder="+91 98470 XXXXX">
+      </div>
+      <div class="f">
+        <label for="m-cs">Course</label>
+        <select id="m-cs"></select>
+      </div>
+      <div class="f">
+        <label for="m-ms">Question (optional)</label>
+        <textarea id="m-ms" rows="2" placeholder="Preferred batch timing..."></textarea>
+      </div>
+      <button class="btn" type="submit" style="width:100%">Submit Enquiry</button>
+      <div id="modal-lead-status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/site.js"></script>
+</body>
+</html>

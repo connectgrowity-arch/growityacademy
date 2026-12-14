@@ -359,6 +359,9 @@
     if (path.indexOf('#') === 0) {
       path = '/' + path.slice(1);
     }
+    if (path.length > 1 && path.charAt(path.length - 1) === '/') {
+      path = path.slice(0, -1);
+    }
     if (path === '/home') path = '/';
 
     var view = 'home';
@@ -468,6 +471,22 @@
       utmCampaign: utm.utmCampaign
     };
 
+    var waNum = (state.settings && state.settings.whatsappNumber) || '917907001715';
+    var waText = 'Hi Growity Academy, I am ' + body.name + ' (' + body.phone + '). Interested in: ' + body.course + ' (' + body.mode + '). ' + body.message;
+    var waLink = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(waText);
+
+    if (state && state.staticMode) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', { event_category: 'WhatsApp', event_label: body.course });
+      }
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', { content_name: body.course });
+      }
+      statusEl.innerHTML = '<div class="alert ok">Thank you, <strong>' + esc(body.name) + '</strong>! <a href="' + waLink + '" target="_blank" rel="noopener">Continue on WhatsApp →</a></div>';
+      window.open(waLink, '_blank', 'noopener');
+      return true;
+    }
+
     try {
       var res = await fetch('/api/leads', {
         method: 'POST',
@@ -487,10 +506,6 @@
         window.fbq('track', 'Lead', { content_name: body.course });
       }
 
-      var waNum = (state.settings && state.settings.whatsappNumber) || '917907001715';
-      var waText = 'Hi Growity Academy, I am ' + body.name + ' (' + body.phone + '). Interested in: ' + body.course + '. ' + body.message;
-      var waLink = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(waText);
-
       statusEl.innerHTML = '<div class="alert ok">Thank you, <strong>' + esc(body.name) + '</strong>! Your enquiry has been saved in our admissions CRM. <a href="' + waLink + '" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>';
 
       if (openWaAfter) {
@@ -498,7 +513,7 @@
       }
       return true;
     } catch (err) {
-      statusEl.innerHTML = '<div class="alert err">Network error while submitting. Please try WhatsApp directly.</div>';
+      statusEl.innerHTML = '<div class="alert err">Network error while submitting. <a href="' + waLink + '" target="_blank" rel="noopener">Send via WhatsApp →</a></div>';
       return false;
     }
   }

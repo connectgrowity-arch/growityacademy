@@ -22,7 +22,7 @@ const {
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT_DIR, 'data');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
 
 const MIME_TYPES = {
@@ -348,6 +348,12 @@ const server = http.createServer(async (req, res) => {
     const method = req.method.toUpperCase();
     const db = loadDb();
     const baseUrl = normalizeBaseUrl(db.settings, req);
+
+    // Health check endpoint
+    if (method === 'GET' && pathname === '/health') {
+      sendJson(res, 200, { ok: true });
+      return;
+    }
 
     // SEO endpoints
     if (method === 'GET' && pathname === '/sitemap.xml') {
